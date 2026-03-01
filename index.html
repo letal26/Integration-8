@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Groupe</title>
+    <!-- ajout google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- fin ajout google fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body>	
+<header>
+
+<!-- Menu de Navigation -->
+ <nav class="navbar navbar-expand-lg bg-transparent" >
+
+  <div class="container mt-4" >
+    <img src="images/Logo.png" alt="" >&nbsp;&nbsp;
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarText" >
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0" >
+        <li class="nav-item" >
+          <a class="nav-link active"  aria-current="page" href="#" ><strong>HOME</strong></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><strong>SHOP</strong></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#"><strong>MAGAZINE</strong></a>
+        </li>
+      </ul>
+
+      <span class="navbar-text">
+    <img src="images/Cart Button.png" alt="" style="margin-right: 15px;" alt="image">
+    <a aria-current="page" href="#" style="text-decoration: none;"><strong>LOGIN</strong></a>
+      </span>
+    </div>
+  </div>
+</nav>
+
+</header>
+  
+ <div class="container mt-4">
+  <div class="row align-items-end"> 
+    <!-- image Loupe -->
+    <div class="col-2 col-md-1 text-start text-md-center pb-2">
+      <h2><i class="bi bi-search fs-4"><img src="images/Search.png" alt="" ></i></h2>
+    </div>
+    <!-- Barre de recherche -->
+    <div class="col-10 col-md-8 mb-1">
+      <div class="border-bottom border-dark border-3 pb-1 d-flex justify-content-between align-items-center">
+        <input type="text" class="fs-5 border-0" placeholder="Living room">
+        <small class="text-muted d-none d-md-inline" style="font-size: 0.7rem;">Powered by <strong>Algolia</strong> 
+        <i class="bi bi-gear"><img src="images/Sajari Logo.png" style="margin-left:50px" alt=""></i></small>
+      </div>
+    </div>
+    <!--Best Match-->
+    <div class="col-12 col-md-3 mt-3 mt-md-0 mb-1">
+      <!--ligne de séparation fine -->
+      <div class="border-bottom pb-1">
+        <!-- Flexbox pour séparer le texte de la flèche -->
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="fw-bold text-uppercase" style="font-size: 0.9rem;">Best match</span>
+          <!-- Icône Bootstrap -->
+          <i class="bi bi-caret-down-fill"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-down-fill" viewBox="0 0 16 16">
+  <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+</svg></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Ajout produits -->
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Sidebar Filtres (Masquée sur mobile pour le responsive) -->
+        <aside class="col-lg-3 d-lg-block">
+            <div class="d-flex justify-content-between align-items-center">
+          <div class="fw-light text-muted" style="font-size: 0.9rem;">FILTER BY </div>
+          <!-- Icône Bootstrap -->
+          
+          
+          <!-- Icône Bootstrap -->
+        </div>
+            <div class="accordion accordion-flush" id="filterAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed px-0" type="button">Collection</button></h2>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed px-0" type="button">Color</button></h2>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed px-0" type="button">Category</button></h2>
+                </div>
+                <div class="mt-4 range">
+                    <p class="small-range fw-bold mb-2">Price Range</p>
+                    <!-- barre et curseurs du range -->
+                    <div class="range-slider" id="slider">
+            <div class="range-track" id="track"></div>
+            <div class="handle" id="handle-min" style="left: 0%;"></div>
+            <div class="handle" id="handle-max" style="left: 95%;"></div>
+            </div>
+
+            <div class="price-labels">
+            <span id="label-min">$0</span>
+            <span id="label-max">$10,000+</span>
+            </div>
+                    <!-- Fin barre et curseurs du range -->
+                </div>
+            </div>
+        </aside>
+
+
+<!-- script range -->
+
+    <script>
+const slider = document.getElementById('slider');
+  const track = document.getElementById('track');
+  const hMin = document.getElementById('handle-min');
+  const hMax = document.getElementById('handle-max');
+  const lMin = document.getElementById('label-min');
+  const lMax = document.getElementById('label-max');
+
+  let activeHandle = null;
+  const maxVal = 10000;
+
+  function updateDisplay() {
+    const pMin = parseFloat(hMin.style.left);
+    const pMax = parseFloat(hMax.style.left);
+
+    
+    track.style.left = pMin + "%";
+    track.style.width = (pMax - pMin) + "%";
+
+    
+    lMin.innerText = "$" + Math.round((pMin / 100) * maxVal).toLocaleString();
+    lMax.innerText = "$" + Math.round((pMax / 100) * maxVal).toLocaleString() + "+";
+  }
+
+  function onMouseMove(e) {
+    if (!activeHandle) return;
+    
+    let rect = slider.getBoundingClientRect();
+    let percent = ((e.clientX - rect.left) / rect.width) * 100;
+    percent = Math.min(Math.max(percent, 0), 100);
+
+    if (activeHandle === hMin && percent < parseFloat(hMax.style.left)) {
+      hMin.style.left = percent + "%";
+    } else if (activeHandle === hMax && percent > parseFloat(hMin.style.left)) {
+      hMax.style.left = percent + "%";
+    }
+    updateDisplay();
+  }
+
+  [hMin, hMax].forEach(h => {
+    h.addEventListener('mousedown', (e) => { activeHandle = h; });
+  });
+
+  window.addEventListener('mouseup', () => { activeHandle = null; });
+  window.addEventListener('mousemove', onMouseMove);
+
+  updateDisplay();
+</script>
+<!-- Fin script range -->
+
+        <!-- Grille de Produits -->
+        <main class="col-lg-9">
+            <div class="row g-4">
+                <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="images/17.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Coombes</h6>
+                                <p class="small text-muted mb-1">LOUNGE</p>
+                                <div class="text-warning small">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star.png">
+                                </div>   
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600 </p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- fin de produit cadre à répéter-->
+                  <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="images/16.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Keeve Set</h6>
+                                <p class="small text-muted mb-1">TABLE & CHAIRS</p>
+                                <div class="text-warning small">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                  <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="images/15.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Nillè</h6>
+                                <p class="small text-muted mb-1">ARMCHAIR</p>
+                                <div class="text-warning small">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                 
+
+                <!-- Ajoutez les autres produits ici... -->
+                 
+            </div>
+
+            
+        </main>
+         <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-3 d-none d-md-block">
+                    <div class="product-card">
+                        <img src="images/14.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Blanko</h6>
+                                <p class="small text-muted mb-1">SIDE TABLE</p>
+                                <div class="text-warning small">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                  <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-3 d-none d-md-block">
+                    <div class="product-card">
+                        <img src="images/11.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Momo</h6>
+                                <p class="small text-muted mb-1">SHELVES</p>
+                                <div class="text-warning small">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                  <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-3 d-none d-md-block">
+                    <div class="product-card">
+                        <img src="images/12.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Penemillè</h6>
+                                <p class="small text-muted mb-1">CHAIR</p>
+                                <div class="text-warning small">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star - On.png">
+                                <img src="images/Star.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                  <!-- Produit Card (Exemple à répéter) -->
+                <div class="col-md-3 d-none d-md-block">
+                    <div class="product-card">
+                        <img src="images/13.jpg" class="img-fluid mb-2" alt="Sofa">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="mb-0 fw-bold">Kappu</h6>
+                                <p class="small text-muted mb-1">SHELVES</p>
+                                <div class="text-warning small">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star - On.png">
+                                    <img src="images/Star.png">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <p class="fw-bold mb-0">$2,600</p>
+                                <img src="integration-design-and-assets/Cart Button.png" alt="">
+                                <i class="bi bi-cart-plus fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- fin de produit cadre à répéter-->
+                 
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="container mt-4 footer" style="margin-top: 50px">
+    <ul class="pagination custom-pagination">
+        <li class="page-item"><a class="page-link active" href="#" data-page="1">1</a></li>
+        <li class="page-item"><a class="page-link" href="#" data-page="2">2</a></li>
+        <li class="page-item"><a class="page-link" href="#" data-page="3">3</a></li>
+        <li class="page-item"><a class="page-link" href="#" data-page="4">4</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">5</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">6</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">7</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">8</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">9</a></li>
+        <li class="page-item d-none d-md-block"><a class="page-link" href="#" data-page="4">10</a></li>
+        <li class="page-item"><a class="page-link border-0" href="#">&gt;</a></li>
+    </ul>
+</div>
+    <!-- Script de pagination -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const pages = document.querySelectorAll('.custom-pagination .page-link');
+
+    pages.forEach(page => {
+        page.addEventListener('click', function(e) {
+            // Empêche le comportement par défaut si c'est un lien '#'
+            if (this.getAttribute('href') === '#') e.preventDefault();
+
+            // Supprimer la classe active de tous les numéros
+            pages.forEach(p => p.classList.remove('active'));
+
+            // Ajouter la classe active sur l'élément cliqué
+            this.classList.add('active');
+        });
+    });
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	</body>	
+    
+</html>

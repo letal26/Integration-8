@@ -1,0 +1,133 @@
+
+/* Importation style Avenir */
+@font-face {
+  font-family: 'Avenir';
+  src: url('fonts/Avenir-Medium.woff2') format('woff2'), 
+       url('fonts/Avenir.ttf') format('truetype'); /* Format de secours */
+  font-weight: normal;
+  font-style: normal;
+}
+/* Fin importation style Avenir */
+
+/* Application des styles au projet */
+body {
+  font-family: 'Roboto','Avenir', sans-serif;
+}
+
+/* Fin Application*/
+
+/* Pied de page */
+.custom-pagination .page-link {
+    color: #000;
+    border: none;
+    background: none;
+    font-family: 'Avenir', 'Roboto', sans-serif;
+    margin: 0 5px;
+    padding: 8px 16px;
+    transition: all 0.3s ease;
+}
+
+/* Style de la page active (noir pur) */
+.custom-pagination .page-link.active {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-radius: 0; 
+}
+
+.custom-pagination .page-link:hover:not(.active) {
+    background-color: #f8f9fa;
+}
+
+.filter-group {
+    width: 280px;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    user-select: none; /* Empêche la sélection de texte*/
+  }
+
+  .filter-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 25px;
+    display: block;
+    text-transform: none;
+  }
+
+  /* Rail de base */
+  .range-slider {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: #f2f2f2;
+    margin-bottom: 15px;
+  }
+
+  /* Barre active */
+  .range-track {
+    position: absolute;
+    height: 100%;
+    background: #f2f2f2;
+    z-index: 1;
+  }
+
+  /* Boutons circulaires */
+  .handle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+    transition: transform 0.1s;
+  }
+
+  .handle:active { transform: translate(-50%, -50%) scale(1.2); }
+
+  /* Libellés des prix */
+  .price-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .price-labels span {
+    font-size: 11px;
+    color: #999;
+  }
+/* fin customisation range */
+
+/* Style de la page active (noir pur) */
+.custom-pagination .page-link.active {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-radius: 0; /* Garder l'aspect carré du template */
+}
+
+.custom-pagination .page-link:hover:not(.active) {
+    background-color: #f8f9fa;
+}
+
+/* Cache sur les écrans de 768px ou moins (mobiles) */
+@media (max-width: 768px) {
+    .accordion-item {
+        display: none !important;
+    }
+    .fw-light{
+        margin-top: -60px !important;
+        border-bottom:1px solid #dee2e6 !important;
+        width: 100%;
+    }
+    .range{
+        display: none !important;
+    }
+    .footer{
+        display: flex;
+        justify-content: center; /* Centrer horizontalement */
+        align-items: center;    /* Centrer verticalement */
+    }
+}
